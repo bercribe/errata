@@ -63,6 +63,7 @@ for url in "${urls[@]}"; do
     status=1
   fi
   rm -f /tmp/save-links-response.$$
+  sleep 2
 done
 
 exit $status
