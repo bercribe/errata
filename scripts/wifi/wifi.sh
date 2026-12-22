@@ -49,6 +49,10 @@ wifi_switch() {
   if [[ -z $ssid ]]; then
     ssid=$(wifi_pick) || return
   fi
+  nmcli --ask device wifi connect "$ssid" && return
+
+  echo "Connection failed, rescanning..." >&2
+  nmcli device wifi list --rescan yes >/dev/null || return
   nmcli --ask device wifi connect "$ssid"
 }
 
