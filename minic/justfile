@@ -1,0 +1,11 @@
+# https://just.systems
+
+add package:
+    go get {{ package }}
+
+vendor:
+    go mod tidy
+    go mod vendor
+
+run *args:
+    go run . {{ args }}

@@ -9,11 +9,14 @@
 
     scriptNames = builtins.attrNames (builtins.readDir ./scripts);
     scriptPackages = pkgs:
-      builtins.listToAttrs (map (name: {
+      (builtins.listToAttrs (map (name: {
           inherit name;
           value = pkgs.callPackage ./scripts/${name} {};
         })
-        scriptNames);
+        scriptNames))
+      // {
+        minic = pkgs.callPackage ./minic {};
+      };
 
     vimPluginNames = builtins.attrNames (builtins.readDir ./vim-plugins);
     vimPluginPackages = pkgs:
