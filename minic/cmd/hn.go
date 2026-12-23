@@ -3,6 +3,7 @@ package cmd
 import (
 	"fmt"
 	"log/slog"
+	"net/url"
 	"os"
 	"os/exec"
 	"regexp"
@@ -38,6 +39,15 @@ func init() {
 		RunE: func(cmd *cobra.Command, args []string) error {
 			if days < 1 || perWeek < 1 || bins < 1 {
 				return fmt.Errorf("articles, days, and bins must be positive")
+			}
+			if !cmd.Flags().Changed("feed-id") {
+				var err error
+				if feedID, err = pickFeed(func(f *miniflux.Feed) bool {
+					u, err := url.Parse(f.FeedURL)
+					return err == nil && u.Hostname() == "hnrss.org"
+				}); err != nil {
+					return err
+				}
 			}
 
 			articles, err := hnArticles(feedID, days)
@@ -88,7 +98,6 @@ func init() {
 	f.IntVarP(&bins, "bins", "b", 100, "histogram bins")
 	f.BoolVarP(&plot, "plot-histograms", "p", false, "show histograms")
 	f.BoolVarP(&cull, "cull-articles", "c", false, "mark low articles read")
-	cobra.CheckErr(c.MarkFlagRequired("feed-id"))
 	root.AddCommand(c)
 }
 

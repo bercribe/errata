@@ -17,11 +17,16 @@ func init() {
 		Use:   "purge-shorts",
 		Short: "Remove shorts for feeds in a category",
 		RunE: func(cmd *cobra.Command, args []string) error {
+			if !cmd.Flags().Changed("category-id") {
+				var err error
+				if categoryID, err = pickCategory(); err != nil {
+					return err
+				}
+			}
 			return purgeShorts(cmd, categoryID)
 		},
 	}
 	c.Flags().Int64VarP(&categoryID, "category-id", "c", 0, "category ID")
-	cobra.CheckErr(c.MarkFlagRequired("category-id"))
 	root.AddCommand(c)
 }
 
