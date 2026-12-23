@@ -3,6 +3,7 @@ module minic
 go 1.27.4
 
 require (
+	github.com/go-echarts/go-echarts/v2 v2.7.3
 	github.com/spf13/cobra v1.10.2
 	miniflux.app/v2 v2.3.6
 )

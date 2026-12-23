@@ -6,6 +6,7 @@ add package:
 vendor:
     go mod tidy
     go mod vendor
+    git add go.mod go.sum vendor/
 
 run *args:
     go run . {{ args }}
