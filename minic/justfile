@@ -10,3 +10,6 @@ vendor:
 
 run *args:
     go run . {{ args }}
+
+build:
+    nix build ..#minic
