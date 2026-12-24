@@ -33,6 +33,7 @@
       import nixpkgs {
         inherit system;
         overlays = [overlay];
+        config.allowUnfree = true;
       };
   in {
     packages = forAllSystems (system: let
