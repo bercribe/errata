@@ -36,6 +36,7 @@
         config.allowUnfree = true;
       };
   in {
+    # a test comment
     packages = forAllSystems (system: let
       pkgs = pkgsF system;
     in
@@ -45,11 +46,6 @@
 
     homeModules = {
       file-actions = import ./scripts/file-actions/home.nix;
-      mirror = import ./scripts/mirror/home.nix;
-      oo = import ./scripts/oo/home.nix;
-      session-tool = import ./scripts/session-tool/home.nix;
-      sfx = import ./scripts/sfx/home.nix;
-      snippets = import ./scripts/snippets/home.nix;
       vma = import ./scripts/vma/home.nix;
     };
   };
